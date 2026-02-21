@@ -1,0 +1,1152 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Drunk | Premium Furniture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CSS VARIABLES & RESET
+        ============================================ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #1a1a1a;
+            --gold: #c9a87c;
+            --gold-dark: #a8865c;
+            --light: #faf8f5;
+            --white: #ffffff;
+            --gray: #666666;
+            --light-gray: #f0f0f0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: var(--primary);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* ============================================
+           NAVIGATION
+        ============================================ */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 8%;
+            background: var(--white);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .logo span { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-phone {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .nav-phone:hover { background: var(--gold-dark); }
+
+        .cart-btn {
+            position: relative;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.4rem;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--gold);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ============================================
+           HERO SECTION
+        ============================================ */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero-content { animation: fadeInUp 1s ease; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+
+        .hero-content h1 span { color: var(--gold); font-style: italic; }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            color: white;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+        }
+
+        .btn-primary:hover { background: var(--gold-dark); transform: translateY(-3px); }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover { background: var(--gold); color: white; transform: translateY(-3px); }
+
+        /* ============================================
+           FEATURES BANNER
+        ============================================ */
+        .features {
+            display: flex;
+            justify-content: space-around;
+            padding: 3rem 8%;
+            background: var(--white);
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .feature {
+            text-align: center;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        
+        .feature h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .feature p { color: var(--gray); font-size: 0.9rem; }
+
+        /* ============================================
+           PRODUCTS SECTION
+        ============================================ */
+        .products {
+            padding: 6rem 5%;
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .section-title .line {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 1rem auto;
+        }
+
+        .category-section { margin-bottom: 4rem; }
+
+        .category-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            border-left: 5px solid var(--gold);
+            padding-left: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--light);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--gold);
+            color: white;
+            padding: 0.25rem 0.8rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            border-radius: 15px;
+            z-index: 1;
+        }
+
+        .product-image {
+            height: 180px;
+            background: #e8e6e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .product-info { padding: 1.2rem; }
+
+        .product-info h3 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .product-info p {
+            color: var(--gray);
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .price .original-price {
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-decoration: line-through;
+            margin-left: 8px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .call-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0.5rem 0.8rem;
+            background: #25D366;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .call-btn:hover { background: #128C7E; }
+
+        .add-cart-btn {
+            flex: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0.5rem 0.8rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .add-cart-btn:hover { background: var(--gold); }
+
+        /* ============================================
+           ABOUT SECTION
+        ============================================ */
+        .about {
+            padding: 6rem 8%;
+            background: var(--light);
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            text-align: center;
+            color: var(--gray);
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .about-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .about-card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .about-card p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           CONTACT SECTION
+        ============================================ */
+        .contact {
+            padding: 6rem 8%;
+            background: var(--primary);
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact p {
+            color: #999;
+            margin-bottom: 2rem;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .contact-btn.phone {
+            background: var(--gold);
+            color: white;
+        }
+
+        .contact-btn.whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .contact-btn:hover { transform: translateY(-3px); }
+
+        /* ============================================
+           FOOTER
+        ============================================ */
+        footer {
+            background: #0a0a0a;
+            color: white;
+            padding: 4rem 8% 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span { color: var(--gold); }
+
+        footer .address {
+            color: #999;
+            margin-bottom: 1rem;
+            font-style: normal;
+        }
+
+        footer .phone-big {
+            font-size: 1.5rem;
+            color: var(--gold);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        footer .email {
+            color: #999;
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* ============================================
+           CART MODAL
+        ============================================ */
+        .cart-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+        }
+
+        .cart-overlay.active { display: block; }
+
+        .cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 400px;
+            max-width: 100%;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.1);
+            z-index: 2000;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .cart-modal.active { display: block; }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 1rem;
+        }
+
+        .cart-header h3 {
+            font-size: 1.3rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .close-cart:hover { color: var(--primary); }
+
+        .cart-items {
+            min-height: 200px;
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: var(--gray);
+            padding: 2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .cart-item-info p {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .remove-item {
+            background: #ff4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+
+        .cart-total {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--gold); }
+    .cart-total h4 {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.2rem;
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+    }
+
+    .cart-total span {
+        color: var(--gold);
+        font-weight: 700;
+    }
+
+    .checkout-btn {
+        width: 100%;
+        padding: 1rem;
+        background: var(--gold);
+        color: white;
+        border: none;
+        margin-top: 1rem;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: background 0.3s;
+    }
+
+    .checkout-btn:hover { background: var(--gold-dark); }
+
+    /* ============================================
+       MOBILE MENU
+    ============================================ */
+    .mobile-menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+
+    /* ============================================
+       RESPONSIVE DESIGN
+    ============================================ */
+    @media (max-width: 992px) {
+        .nav-links { display: none; }
+        .mobile-menu-btn { display: block; }
+    }
+
+    @media (max-width: 768px) {
+        .hero-content h1 { font-size: 2.5rem; }
+        .hero-content p { font-size: 1rem; }
+        .nav-phone span { display: none; }
+        .hero-buttons { flex-direction: column; }
+        .btn { width: 100%; text-align: center; }
+        .products-grid { grid-template-columns: repeat(2, 1fr); }
+        .hero { margin-top: 70px; }
+        .cart-modal { width: 100%; }
+        .section-title h2 { font-size: 2rem; }
+        .category-title { font-size: 1.4rem; }
+        .features { flex-direction: column; gap: 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+        .products-grid { grid-template-columns: 1fr; }
+        .hero-content h1 { font-size: 2rem; }
+    }
+</style></head> <body> <!-- Navigation --> <nav> <div class="logo-container"> <img src="file:///C:/Users/hp/Downloads/WhatsApp%20Image%202026-02-20%20at%2007.50.47.jpeg" alt="Design Drunk Logo" class="logo-img"> <a href="#" class="logo">Design<span>Drunk</span></a> </div>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Furniture</a></li>
+        <li><a href="#sofas">Sofas</a></li>
+        <li><a href="#beds">Beds</a></li>
+        <li><a href="#dining">Dining</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    
+    <div class="nav-right">
+        <a href="tel:9936405542" class="nav-phone">
+            📞 <span>9936405542</span>
+        </a>
+        <button class="cart-btn" onclick="toggleCart()">
+            🛒
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="mobile-menu-btn">☰</button>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Design <span>Drunk</span></h1>
+        <p>Premium Furniture for Modern Living</p>
+        <div class="hero-buttons">
+            <a href="#products" class="btn btn-primary">View Collection</a>
+            <a href="tel:9936405542" class="btn btn-secondary">📞 Call Now</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features Banner -->
+<section class="features">
+    <div class="feature">
+        <div class="feature-icon">🚚</div>
+        <h3>Free Shipping</h3>
+        <p>On orders above ₹10,000</p>
+    </div>
+    <div class="feature">
+        <div class="feature-icon">🛡️</div>
+        <h3>5 Year Warranty</h3>
+        <p>On all furniture pieces</p>
+    </div>
+    <div class="feature">
+        <div class="feature-icon">🔄</div>
+        <h3>Easy Returns</h3>
+        <p>30-day return policy</p>
+    </div>
+    <div class="feature">
+        <div class="feature-icon">💬</div>
+        <h3>24/7 Support</h3>
+        <p>Call us: 9936405542</p>
+    </div>
+</section>
+
+<!-- Sofas Section -->
+<section class="products" id="sofas">
+    <div class="section-title">
+        <h2>Luxury Sofas</h2>
+        <div class="line"></div>
+        <p>Premium quality sofas for your living room</p>
+    </div>
+    
+    <div class="products-grid" id="sofaProducts">
+        <!-- Sofa products will be added by JavaScript -->
+    </div>
+</section>
+
+<!-- Beds Section -->
+<section class="products" id="beds">
+    <div class="section-title">
+        <h2>Modern Beds</h2>
+        <div class="line"></div>
+        <p>Comfortable and stylish beds for your bedroom</p>
+    </div>
+    
+    <div class="products-grid" id="bedProducts">
+        <!-- Bed products will be added by JavaScript -->
+    </div>
+</section>
+
+<!-- Dining Section -->
+<section class="products" id="dining">
+    <div class="section-title">
+        <h2>Dining Sets</h2>
+        <div class="line"></div>
+        <p>Elegant dining furniture for your home</p>
+    </div>
+    
+    <div class="products-grid" id="diningProducts">
+        <!-- Dining products will be added by JavaScript -->
+    </div>
+</section>
+
+<!-- Living Room Section -->
+<section class="products" id="living">
+    <div class="section-title">
+        <h2>Living Room Furniture</h2>
+        <div class="line"></div>
+        <p>Complete your living space with our collection</p>
+    </div>
+    
+    <div class="products-grid" id="livingProducts">
+        <!-- Living room products will be added by JavaScript -->
+    </div>
+</section>
+
+<!-- Office Furniture Section -->
+<section class="products" id="office">
+    <div class="section-title">
+        <h2>Office Furniture</h2>
+        <div class="line"></div>
+        <p>Professional furniture for your workspace</p>
+    </div>
+    
+    <div class="products-grid" id="officeProducts">
+        <!-- Office products will be added by JavaScript -->
+    </div>
+</section>
+
+<!-- Home Decor Section -->
+<section class="products" id="decor">
+    <div class="section-title">
+        <h2>Home Decor</h2>
+        <div class="line"></div>
+        <p>Beautiful decor items to enhance your home</p>
+    </div>
+    
+    <div class="products-grid" id="decorProducts">
+        <!-- Decor products will be added by JavaScript -->
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="about" id="about">
+    <div class="about-container">
+        <div class="section-title">
+            <h2>About Design Drunk</h2>
+            <div class="line"></div>
+        </div>
+        
+        <p class="about-text">
+            Welcome to <strong>Design Drunk</strong> - your trusted destination for premium furniture in India. 
+            We specialize in crafting beautiful, high-quality furniture that transforms houses into homes. 
+            With years of experience and a passion for design, we bring you the finest furniture pieces 
+            that combine comfort, style, and durability.
+        </p>
+        
+        <div class="about-grid">
+            <div class="about-card">
+                <div class="about-card-icon">🏭</div>
+                <h3>Quality Craftsmanship</h3>
+                <p>Each piece is crafted with attention to detail and premium materials ensuring lasting quality.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-card-icon">🎨</div>
+                <h3>Modern Design</h3>
+                <p>Contemporary styles that complement modern Indian homes and lifestyles.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-card-icon">💰</div>
+                <h3>Best Prices</h3>
+                <p>Premium quality furniture at competitive prices with no compromise on quality.</p>
+            </div>
+            <div class="about-card">
+                <div class="about-card-icon">🚚</div>
+                <h3>Fast Delivery</h3>
+                <p>Quick and reliable delivery across India with professional installation.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact" id="contact">
+    <h2>Ready to Transform Your Home?</h2>
+    <p>Contact us today for free consultation and exclusive deals</p>
+    
+    <div class="contact-buttons">
+        <a href="tel:9936405542" class="contact-btn phone">
+            📞 Call: 9936405542
+        </a>
+        <a href="https://wa.me/919936405542" class="contact-btn whatsapp">
+            💬 WhatsApp
+        </a>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-logo">Design <span>Drunk</span></div>
+        <p class="address">📍 Premium Furniture Showroom<br>India</p>
+        <a href="tel:9936405542" class="phone-big">📞 9936405542</a>
+        <p class="email">✉️ designdrunk@gmail.com</p>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>© 2024 Design Drunk. All rights reserved. | Premium Furniture India</p>
+    </div>
+</footer>
+
+<!-- Cart Modal -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<div class="cart-modal" id="cartModal">
+    <div class="cart-header">
+        <h3>🛒 Your Cart</h3>
+        <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    
+    <div class="cart-items" id="cartItems">
+        <div class="cart-empty">Your cart is empty</div>
+    </div>
+    
+    <div class="cart-total">
+        <h4>Total: <span>₹<span id="cartTotal">0</span></span></h4>
+        <button class="checkout-btn" onclick="checkout()">Place Order</button>
+    </div>
+</div>
+
+<script>
+    // ============================================
+    // PRODUCT DATA - All prices in Indian Rupees (₹)
+    // ============================================
+    
+    const products = {
+        sofas: [
+            { id: 1, name: "Luxury 3-Seater Sofa", desc: "Premium Fabric, Modern Design", price: 45000, originalPrice: 55000, badge: "Best Seller", icon: "🛋️" },
+            { id: 2, name: "L-Shape Sofa Set", desc: " sectional, Leather Finish", price: 85000, originalPrice: 100000, badge: "Premium", icon: "🛋️" },
+            { id: 3, name: "2-Seater Sofa", desc: "Compact, Velvet Fabric", price: 28000, originalPrice: 35000, badge: "New", icon: "🛋️" },
+            { id: 4, name: "Recliner Sofa Set", desc: "3+2+1, Leather, Manual", price: 65000, originalPrice: 80000, badge: "Hot", icon: "🛋️" },
+            { id: 5, name: "Modern Sofa Cum Bed", desc: "Grey, Storage Included", price: 32000, originalPrice: 40000, badge: null, icon: "🛋️" },
+            { id: 6, name: "Velvet Chesterfield", desc: "Button Details, Gold Legs", price: 55000, originalPrice: 70000, badge: "Luxury", icon: "🛋️" },
+            { id: 7, name: "Minimalist 2-Seater", desc: "Light Blue, Linen Fabric", price: 25000, originalPrice: 30000, badge: null, icon: "🛋️" },
+            { id: 8, name: "Royal Sofa Set", desc: "Maroon, Velvet, 3-Seater", price: 48000, originalPrice: 60000, badge: "Popular", icon: "🛋️" }
+        ],
+        
+        beds: [
+            { id: 101, name: "King Size Platform Bed", desc: "With Storage, Wooden Finish", price: 35000, originalPrice: 45000, badge: "Best Seller", icon: "🛏️" },
+            { id: 102, name: "Queen Size Upholstered Bed", desc: "With Headboard, Grey", price: 28000, originalPrice: 35000, badge: "New", icon: "🛏️" },
+            { id: 103, name: "Hydraulic Storage Bed", desc: "King Size, Premium Wood", price: 42000, originalPrice: 52000, badge: "Popular", icon: "🛏️" },
+            { id: 104, name: "Kids Bunk Bed", desc: "With Ladder, Natural Wood", price: 25000, originalPrice: 32000, badge: null, icon: "🛏️" },
+            { id: 105, name: "King Size Sleigh Bed", desc: "Modern Design, Brown", price: 55000, originalPrice: 70000, badge: "Premium", icon: "🛏️" },
+            { id: 106, name: "Single Bed with Storage", desc: "For Kids, Multi Color", price: 15000, originalPrice: 20000, badge: null, icon: "🛏️" },
+            { id: 107, name: "King Size Canopy Bed", desc: "Modern Minimalist, White", price: 48000, originalPrice: 60000, badge: "New", icon: "🛏️" },
+            { id: 108, name: "Upholstered Ottoman Bed", desc: "Grey, With Storage", price: 38000, originalPrice: 48000, badge: "Hot", icon: "🛏️" }
+        ],
+        
+        dining: [
+            { id: 201, name: "6-Seater Dining Set", desc: "Table + 6 Chairs, Sheesham", price: 45000, originalPrice: 55000, badge: "Best Seller", icon: "🍽️" },
+            { id: 202, name: "4-Seater Dining Table", desc: "Glass Top, Metal Legs", price: 22000, originalPrice: 28000, badge: "New", icon: "🍽️" },
+            { id: 203, name: "Marble Top Dining Set", desc: "6 Seater, Italian Marble", price: 75000, originalPrice: 90000, badge: "Premium", icon: "🍽️" },
+            { id: 204, name: "Wooden Dining Set", desc: "8 Seater, Traditional", price: 55000, originalPrice: 70000, badge: null, icon: "🍽️" },
+            { id: 205, name: "Compact Dining Set", desc: "4 Seater, Space Saver", price: 18000, originalPrice: 25000, badge: "Popular", icon: "🍽️" },
+            { id: 206, name: "Modern Dining Table", desc: "6 Seater, Oak Finish", price: 35000, originalPrice: 45000, badge: null, icon: "🍽️" }
+        ],
+        
+        living: [
+            { id: 301, name: "Modern Coffee Table", desc: "Marble Top, Gold Legs", price: 12000, originalPrice: 15000, badge: "New", icon: "☕" },
+            { id: 302, name: "TV Unit", desc: "Wall Mount, Modern Design", price: 15000, originalPrice: 20000, badge: "Popular", icon: "📺" },
+            { id: 303, name: "Book Shelf", desc: "5 Tier, Open Design", price: 8500, originalPrice: 12000, badge: null, icon: "📚" },
+            { id: 304, name: "Center Table", desc: "Glass Top, Marble Base", price: 9500, originalPrice: 13000, badge: "New", icon: "🪑"}, { id: 305, name: "Side Table Set", desc: "2 Pieces, Nesting Tables", price: 6500, originalPrice: 9000, badge: "New", icon: "🪑" }, { id: 306, name: "Floor Lamp", desc: "Modern, Adjustable", price: 3500, originalPrice: 5000, badge: null, icon: "💡" }, { id: 307, name: "Wall Mirror", desc: "Designer, LED Lights", price: 4500, originalPrice: 6000, badge: null, icon: "🪞" }, { id: 308, name: "Cabinet", desc: "Display Cabinet, Glass Doors", price: 18000, originalPrice: 25000, badge: "Popular", icon: "🗄️" } ],
+        office: [
+            { id: 401, name: "Executive Desk", desc: "Large, With Drawers", price: 25000, originalPrice: 32000, badge: "Best Seller", icon: "🖥️" },
+            { id: 402, name: "Ergonomic Chair", desc: "With Lumbar Support", price: 12000, originalPrice: 15000, badge: "Popular", icon: "🪑" },
+            { id: 403, name: "Office Sofa", desc: "3-Seater, Professional", price: 28000, originalPrice: 35000, badge: "New", icon: "🛋️" },
+            { id: 404, name: "Meeting Table", desc: "6 Seater, Modern Design", price: 22000, originalPrice: 28000, badge: null, icon: "🪑" },
+            { id: 405, name: "Bookshelf", desc: "Office, 5 Tier", price: 9500, originalPrice: 13000, badge: null, icon: "📚" },
+            { id: 406, name: "Computer Table", desc: "Compact, With Keyboard Tray", price: 8000, originalPrice: 11000, badge: null, icon: "🖥️" },
+            { id: 407, name: "Office Chair", desc: "Mesh Back, Adjustable", price: 6500, originalPrice: 9000, badge: "New", icon: "🪑" },
+            { id: 408, name: "Reception Desk", desc: "Modern, With Storage", price: 35000, originalPrice: 45000, badge: "Premium", icon: "🖥️" }
+        ],
+        
+        decor: [
+            { id: 501, name: "Vase Set", desc: "Ceramic, 3 Pieces", price: 2500, originalPrice: 3500, badge: "New", icon: "🏺" },
+            { id: 502, name: "Wall Art", desc: "Canvas, Modern Design", price: 3500, originalPrice: 5000, badge: null, icon: "🖼️" },
+            { id: 503, name: "Table Lamp", desc: "Bedside, Modern", price: 2800, originalPrice: 4000, badge: "Popular", icon: "💡" },
+            { id: 504, name: "Cushion Cover Set", desc: "Set of 6, Designer", price: 1800, originalPrice: 2500, badge: null, icon: "🛋️" },
+            { id: 505, name: "Candle Holder Set", desc: "Glass, 3 Pieces", price: 1200, originalPrice: 1800, badge: null, icon: "🕯️" },
+            { id: 506, name: "Plant Pot", desc: "Ceramic, Modern", price: 1500, originalPrice: 2200, badge: "New", icon: "🪴" },
+            { id: 507, name: "Photo Frame Set", desc: "Set of 5, Wooden", price: 2000, originalPrice: 3000, badge: null, icon: "🖼️" },
+            { id: 508, name: "Wall Clock", desc: "Modern, Silent Movement", price: 2200, originalPrice: 3200, badge: "Popular", icon: "🕐" }
+        ]
+    };
+
+    // ============================================
+    // CART FUNCTIONALITY
+    // ============================================
+    
+    let cart = [];
+
+    function renderProducts() {
+        // Render Sofas
+        document.getElementById('sofaProducts').innerHTML = products.sofas.map(product => createProductCard(product)).join('');
+        
+        // Render Beds
+        document.getElementById('bedProducts').innerHTML = products.beds.map(product => createProductCard(product)).join('');
+        
+        // Render Dining
+        document.getElementById('diningProducts').innerHTML = products.dining.map(product => createProductCard(product)).join('');
+        
+        // Render Living
+        document.getElementById('livingProducts').innerHTML = products.living.map(product => createProductCard(product)).join('');
+        
+        // Render Office
+        document.getElementById('officeProducts').innerHTML = products.office.map(product => createProductCard(product)).join('');
+        
+        // Render Decor
+        document.getElementById('decorProducts').innerHTML = products.decor.map(product => createProductCard(product)).join('');
+    }
+
+    function createProductCard(product) {
+        const badgeHTML = product.badge ? `<span class="product-badge">${product.badge}</span>` : '';
+        const originalPriceHTML = product.originalPrice ? `<span class="original-price">₹${product.originalPrice.toLocaleString()}</span>` : '';
+        
+        return `
+            <div class="product-card">
+                ${badgeHTML}
+                <div class="product-image">${product.icon}</div>
+                <div class="product-info">
+                    <h3>${product.name}</h3>
+                    <p>${product.desc}</p>
+                    <div class="price-row">
+                        <span class="price">₹${product.price.toLocaleString()}${originalPriceHTML}</span>
+                    </div>
+                    <div class="btn-group">
+                        <a href="tel:9936405542" class="call-btn">📞 Call</a>
+                        <button class="add-cart-btn" onclick="addToCart(${product.id}, '${product.name}', ${product.price})">🛒 Add</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function addToCart(id, name, price) {
+        cart.push({ id, name, price });
+        updateCart();
+        
+        // Show notification
+        alert(`${name} added to cart!`);
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        updateCart();
+    }
+
+    function updateCart() {
+        // Update cart count
+        document.getElementById('cartCount').textContent = cart.length;
+        
+        // Update cart items
+        const cartItemsContainer = document.getElementById('cartItems');
+        
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = '<div class="cart-empty">Your cart is empty 🛒</div>';
+        } else {
+            cartItemsContainer.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>₹${item.price.toLocaleString()}</p>
+                    </div>
+                    <button class="remove-item" onclick="removeFromCart(${index})">Remove</button>
+                </div>
+            `).join('');
+        }
+        
+        // Update total
+        const total = cart.reduce((sum, item) => sum + item.price, 0);
+        document.getElementById('cartTotal').textContent = total.toLocaleString();
+    }
+
+    function toggleCart() {
+        const modal = document.getElementById('cartModal');
+        const overlay = document.getElementById('cartOverlay');
+        
+        modal.classList.toggle('active');
+        overlay.classList.toggle('active');
+    }
+
+    function checkout() {
+        if (cart.length === 0) {
+            alert('Your cart is empty! Please add some items first.');
+            return;
+        }
+        
+        const total = cart.reduce((sum, item) => sum + item.price, 0);
+        const itemNames = cart.map(item => item.name).join(', ');
+        
+        alert(`Thank you for your order!\n\nItems: ${itemNames}\nTotal: ₹${total.toLocaleString()}\n\nOur team will contact you shortly at 9936405542.`);
+        
+        cart = [];
+        updateCart();
+        toggleCart();
+    }
+
+    // ============================================
+    // INITIALIZE
+    // ============================================
+    
+    // Render all products when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        renderProducts();
+        updateCart();
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+</script>
